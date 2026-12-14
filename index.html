@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>María Alejandra Palacios · Diseño de producto para apps</title>
+<meta name="description" content="Portafolio de María Alejandra Palacios Anaya, diseñadora UX/UI y de producto digital en Medellín. Proyectos de apps y plataformas: Arcana, Nequi, Grupo Nutresa, Miaushield y la Red de Escuelas de Música. Disponibilidad inmediata.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="María Alejandra Palacios · Diseño de producto para apps">
+<meta property="og:description" content="Diseño apps que el equipo de desarrollo puede construir. UX/UI, investigación y frontend en React. Medellín, Colombia.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F7B6CE'/><text x='32' y='43' font-family='system-ui,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%234A2B3A'>MP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6F9; --surface:#FFFFFF; --ink:#4A2B3A; --mute:#7E5C6C;
+  --accent:#B03A68; --pink:#F7B6CE; --tint:#FFE3EC; --tint2:#FFD2E1;
+  --line:#F4D3DF; --ok:#7BB896; --max:1000px;
+  --shadow:0 14px 40px rgba(74,43,58,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2B1822; --surface:#3A2230; --ink:#FFEAF1; --mute:#D3AFBF;
+    --accent:#FFB3CD; --pink:#F59BBB; --tint:#4A2A3A; --tint2:#5A3447;
+    --line:#5B3849; --ok:#8CCBA7; --shadow:0 14px 40px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2B1822; --surface:#3A2230; --ink:#FFEAF1; --mute:#D3AFBF;
+  --accent:#FFB3CD; --pink:#F59BBB; --tint:#4A2A3A; --tint2:#5A3447;
+  --line:#5B3849; --ok:#8CCBA7; --shadow:0 14px 40px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 17px/1.65 "DM Sans",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,h5{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--pink);color:#3A1B2A;padding:12px 20px;border-radius:0 0 12px 0;font-weight:700;z-index:100}
+.skip:focus{left:0}
+
+/* ---------- nav ---------- */
+nav.top{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);
+}
+nav.top .inner{display:flex;align-items:center;gap:8px;padding:10px 0}
+nav.top .links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top a{white-space:nowrap;padding:8px 15px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15.5px}
+nav.top a:hover{background:var(--tint2)}
+.tgl{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:17px;line-height:1}
+.tgl:hover{background:var(--tint)}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+h1{font-size:clamp(34px,6.4vw,60px);font-weight:800;max-width:15ch}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:48ch;margin:18px 0 24px}
+.avail{display:inline-block;margin-bottom:16px;padding:5px 14px;border-radius:999px;background:var(--tint2);font-size:15px;font-weight:700}
+.avail::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:9px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--pink);background:transparent;color:var(--ink);transition:transform .15s,background .15s}
+.btn.p{background:var(--pink);color:#3A1B2A}
+.btn:hover{transform:translateY(-2px)}
+.avatar{position:relative;width:clamp(110px,20vw,180px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 7px var(--tint2);overflow:hidden;background:var(--tint);display:grid;place-items:center}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar span{font:800 40px/1 "Bricolage Grotesque",sans-serif;color:var(--accent)}
+
+/* ---------- sections ---------- */
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,4vw,34px);font-weight:700;margin-bottom:8px}
+.sub{color:var(--mute);max-width:64ch;margin:0 0 24px}
+
+/* steps */
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.step{border:2px solid var(--line);background:var(--surface);padding:9px 18px;border-radius:999px;font-weight:700;font-size:15.5px}
+.step[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#3A1B2A}
+.step-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;max-width:66ch;min-height:6.5em}
+.step-panel h3{font-size:19px;margin-bottom:6px}
+
+/* project tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:22px;scrollbar-width:thin}
+.tab{white-space:nowrap;border:2px solid var(--line);background:var(--surface);padding:10px 20px;border-radius:999px;font-weight:700;font-size:15.5px}
+.tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#3A1B2A}
+.tab:hover{background:var(--tint2)}
+.panel h3{font-size:clamp(25px,3.6vw,33px);margin-bottom:4px}
+.meta{color:var(--mute);margin:0 0 14px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chips span{padding:5px 13px;border-radius:999px;background:var(--tint);font-size:14.5px;font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px;padding:0;list-style:none}
+.stat{background:var(--tint);border-radius:16px;padding:12px 18px;min-width:130px}
+.stat b{display:block;font:800 26px/1.1 "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.stat span{font-size:13.5px;color:var(--mute);display:block;margin-top:2px}
+.panel p{max-width:70ch}
+.panel ul{margin:0 0 14px;padding-left:20px;max-width:70ch}
+.panel li{margin-bottom:7px}
+.hypo{margin:16px 0;padding:14px 18px;border-left:5px solid var(--pink);background:var(--tint);border-radius:0 12px 12px 0;max-width:68ch}
+.hypo b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.status{margin:18px 0;padding:13px 18px;border-left:5px solid var(--ok);background:var(--surface);border-radius:0 12px 12px 0;font-weight:500;max-width:68ch}
+.learn{font:500 19px/1.4 "Bricolage Grotesque",sans-serif;max-width:48ch;margin:20px 0 0;color:var(--ink)}
+h4{font:700 19px/1.25 "Bricolage Grotesque",sans-serif;margin:26px 0 10px}
+
+/* image shots */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:14px 0 6px}
+.shots.phones{grid-template-columns:repeat(auto-fit,minmax(150px,190px));justify-content:start}
+figure{margin:0}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:7px;line-height:1.4}
+.zoom{display:block;width:100%;aspect-ratio:var(--ar,16/10);padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--tint),var(--tint2));position:relative;cursor:zoom-in}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.zoom:hover img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px;padding:12px;font-size:12.5px;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.ph b{display:block;font-family:"DM Sans",sans-serif;font-size:13px;color:var(--ink);opacity:.75}
+.zoom::after{content:"Ampliar";position:absolute;right:8px;bottom:8px;padding:3px 11px;border-radius:999px;background:var(--tint2);color:var(--ink);font-size:12.5px;font-weight:700;opacity:0;transition:opacity .15s;pointer-events:none}
+.zoom:hover::after,.zoom:focus-visible::after{opacity:1}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;overflow:visible}
+dialog::backdrop{background:rgba(30,14,22,.75);backdrop-filter:blur(3px)}
+.lb{background:var(--surface);border-radius:18px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.lb img{max-width:100%;max-height:76vh;border-radius:10px;display:block;margin:0 auto}
+.lb p{margin:10px 0 6px;color:var(--mute);font-size:14.5px}
+.lb button{padding:9px 24px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);font-weight:700;color:#3A1B2A}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:28px;align-items:start;margin:16px 0 4px}
+.phone{background:var(--surface);border:3px solid var(--tint2);border-radius:30px;padding:22px 18px 18px;min-height:440px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.phone h5{font:700 21px/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.phone label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:500}
+.phone input{width:100%;font:inherit;font-size:18px;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.phone input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.phone .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.phone .row b{font-weight:700}
+.phone .big{font:800 24px/1.15 "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.phone .spacer{flex:1;min-height:12px}
+.phone small{color:var(--mute);font-size:12.5px;line-height:1.4;display:block;margin-top:8px}
+.phone .go{margin-top:16px;padding:14px;border-radius:14px;border:0;background:var(--pink);color:#3A1B2A;font-weight:700;font-size:17px}
+.phone .go:disabled{opacity:.45;cursor:not-allowed}
+.phone .ghost{margin-top:8px;padding:12px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:700}
+.who{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--tint);border:2px solid var(--pink)}
+.who b{display:block;font-size:19px;font-family:"Bricolage Grotesque",sans-serif}
+.who span{font-size:13px;color:var(--mute)}
+.sug{margin-top:12px}
+.sug button{width:100%;text-align:left;padding:11px 14px;border-radius:14px;border:2px solid var(--pink);background:var(--tint);display:block}
+.sug b{display:block;font-size:16px}
+.sug span{font-size:13px;color:var(--mute)}
+.done{display:grid;place-content:center;text-align:center;flex:1;gap:6px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 8px}
+.notes{display:grid;gap:10px}
+.notes div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;transition:background .2s,border-color .2s}
+.notes div.on{background:var(--tint);border-color:var(--pink)}
+.notes b{display:block;margin-bottom:2px}
+.notes span{color:var(--mute);font-size:15px;line-height:1.5}
+
+/* aporte + contacto */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card.wide{grid-column:1/-1}
+.contact-list{display:grid;gap:10px;max-width:56ch;margin:18px 0 24px;padding:0;list-style:none}
+.contact-list li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.contact-list dt{color:var(--mute);font-size:15px;min-width:92px}
+.contact-list a{font-weight:700;text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+footer{padding:26px 0 44px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:780px){
+  .hero-grid{grid-template-columns:1fr}
+  .avatar{order:-1;width:112px}
+  .demo{grid-template-columns:1fr}
+  .phone{min-height:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<nav class="top" aria-label="Navegación principal">
+  <div class="wrap inner">
+    <div class="links">
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#aporte">Lo que aporto</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="tgl" id="theme" type="button" aria-label="Cambiar tema">☾</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="avail">Disponibilidad inmediata</span>
+      <h1>Diseño apps que el equipo de desarrollo puede construir</h1>
+      <p class="lead">Soy María Alejandra Palacios, diseñadora UX/UI y de producto digital en Medellín. Investigo con usuarios, diseño la interfaz y dejo los entregables listos para pasar a desarrollo. También escribo frontend en React.</p>
+      <div class="btns">
+        <a class="btn p" href="mailto:alejapalacios965@gmail.com">Escríbeme</a>
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+      </div>
+    </div>
+    <div class="avatar">
+      <img src="img/retrato.jpg" alt="Retrato de María Alejandra Palacios" onerror="this.remove()">
+      <span aria-hidden="true">MP</span>
+    </div>
+  </div>
+</header>
+
+<section id="proceso">
+  <div class="wrap">
+    <h2>Cómo trabajo con desarrollo</h2>
+    <p class="sub">Cuatro pasos. Toca cada uno para ver qué significa en la práctica.</p>
+
+    <div class="steps" role="tablist" aria-label="Pasos del proceso">
+      <button class="step" role="tab" id="s1" aria-controls="sp1" aria-selected="true">1 · Investigo</button>
+      <button class="step" role="tab" id="s2" aria-controls="sp2" aria-selected="false">2 · Defino</button>
+      <button class="step" role="tab" id="s3" aria-controls="sp3" aria-selected="false">3 · Diseño</button>
+      <button class="step" role="tab" id="s4" aria-controls="sp4" aria-selected="false">4 · Valido y entrego</button>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="sp1" aria-labelledby="s1" tabindex="0">
+      <h3>Salgo a observar antes de abrir Figma</h3>
+      <p>Entrevisto y observo en el contexto real. En Nutresa fueron 8 supermercados y 31 entrevistas; en Arcana, vigilantes y residentes. Lo que la gente hace pesa más que lo que dice en una encuesta.</p>
+    </div>
+    <div class="step-panel" role="tabpanel" id="sp2" aria-labelledby="s2" tabindex="0" hidden>
+      <h3>Convierto hallazgos en una hipótesis</h3>
+      <p>Construyo user personas, defino el alcance y escribo la hipótesis que voy a probar. En Nequi: si el flujo es más claro y guiado, los usuarios se equivocan menos al digitar y se sienten más seguros al enviar.</p>
+    </div>
+    <div class="step-panel" role="tabpanel" id="sp3" aria-labelledby="s3" tabindex="0" hidden>
+      <h3>Diseño con el sistema del equipo</h3>
+      <p>Uso los pilares y el design system del producto para que la solución se pueda implementar. Prototipos de alta fidelidad antes de escribir una línea de código, porque el mejor diseño UX no empieza en Figma: empieza en el pasillo de un supermercado.</p>
+    </div>
+    <div class="step-panel" role="tabpanel" id="sp4" aria-labelledby="s4" tabindex="0" hidden>
+      <h3>Valido con usuarios y entrego para desarrollo</h3>
+      <p>Pruebas de usabilidad, iteración y handoff con especificaciones. Cuando tecnología no puede implementar todo a la vez, propongo lanzar por releases: en Nequi el primero fue envíos de Nequi a Nequi.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos de apps y plataformas</h2>
+    <p class="sub">Elige un proyecto. Toca cualquier imagen para verla en grande.</p>
+
+    <div class="tabs" role="tablist" aria-label="Proyectos">
+      <button class="tab" role="tab" id="t-arcana" aria-controls="p-arcana" aria-selected="true">Arcana</button>
+      <button class="tab" role="tab" id="t-nequi" aria-controls="p-nequi" aria-selected="false">Nequi</button>
+      <button class="tab" role="tab" id="t-nutresa" aria-controls="p-nutresa" aria-selected="false">Grupo Nutresa</button>
+      <button class="tab" role="tab" id="t-miaushield" aria-controls="p-miaushield" aria-selected="false">Miaushield</button>
+      <button class="tab" role="tab" id="t-rem" aria-controls="p-rem" aria-selected="false">Red de Escuelas</button>
+    </div>
+
+    <!-- ================= ARCANA ================= -->
+    <div class="panel" role="tabpanel" id="p-arcana" aria-labelledby="t-arcana" tabindex="0">
+      <h3>Arcana</h3>
+      <p class="meta">Plataforma de acceso residencial · 2026-1</p>
+      <ul class="chips">
+        <li><span>React + Vite</span></li><li><span>App y web</span></li>
+        <li><span>UX</span></li><li><span>Marca</span></li>
+      </ul>
+      <ul class="stats">
+        <li class="stat"><b>15 + 15</b><span>vigilantes y residentes validaron</span></li>
+        <li class="stat"><b>8.800</b><span>copropiedades en el Valle de Aburrá</span></li>
+      </ul>
+
+      <p>Los vigilantes pasan gran parte del turno llamando a los residentes en vez de vigilando. Arcana conecta a ambos: el residente autoriza visitas, servicios y domicilios desde su celular, y el vigilante ve la respuesta en un panel web.</p>
+
+      <ul>
+        <li>Investigué con vigilantes y residentes, y construí user personas para decidir qué resolver primero.</li>
+        <li>Diseñé la app de residentes (pre-autorizaciones, grupo familiar y vehículos), el dashboard de vigilantes, la landing y el manual de marca.</li>
+        <li>Participé en el desarrollo frontend académico con React y Vite.</li>
+      </ul>
+
+      <div class="shots">
+        <figure>
+          <button class="zoom" data-cap="El sistema completo: app, dashboard, landing y marca" style="--ar:16/10">
+            <span class="ph"><b>arcana-sistema.jpg</b></span>
+            <img src="img/arcana-sistema.jpg" alt="Vista del sistema completo de Arcana" onerror="this.remove()">
+          </button>
+          <figcaption>El sistema completo: app, dashboard, landing y marca.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Dashboard para vigilantes" style="--ar:16/10">
+            <span class="ph"><b>arcana-dashboard.jpg</b></span>
+            <img src="img/arcana-dashboard.jpg" alt="Dashboard web para vigilantes" onerror="this.remove()">
+          </button>
+          <figcaption>Dashboard para vigilantes.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Validación con residentes" style="--ar:16/10">
+            <span class="ph"><b>arcana-residentes.jpg</b></span>
+            <img src="img/arcana-residentes.jpg" alt="Validación con residentes" onerror="this.remove()">
+          </button>
+          <figcaption>Validación con residentes.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Validación con vigilantes" style="--ar:16/10">
+            <span class="ph"><b>arcana-vigilantes.jpg</b></span>
+            <img src="img/arcana-vigilantes.jpg" alt="Validación con vigilantes" onerror="this.remove()">
+          </button>
+          <figcaption>Validación con vigilantes.</figcaption>
+        </figure>
+      </div>
+
+      <p class="status">En piloto con la comunidad Monte Sereno, en El Retiro, Antioquia.</p>
+    </div>
+
+    <!-- ================= NEQUI ================= -->
+    <div class="panel" role="tabpanel" id="p-nequi" aria-labelledby="t-nequi" tabindex="0" hidden>
+      <h3>Nequi · Unicidad de pagos y envíos</h3>
+      <p class="meta">Práctica profesional · jul 2025 – ene 2026</p>
+      <ul class="chips">
+        <li><span>Fintech</span></li><li><span>Prototipos</span></li>
+        <li><span>Benchmark</span></li><li><span>Handoff</span></li>
+      </ul>
+      <ul class="stats">
+        <li class="stat"><b>26 M</b><span>usuarios de Nequi</span></li>
+        <li class="stat"><b>50</b><span>entrevistas y pruebas</span></li>
+        <li class="stat"><b>5</b><span>sistemas en benchmark</span></li>
+      </ul>
+
+      <p>Enviar plata en Nequi se puede hacer por varios caminos: a otro Nequi, a Bancolombia, a otros bancos, por Transfiya y ahora por Bre-B. Que el usuario tenga que elegir el canal aumenta la probabilidad de error y baja la confianza. Mi reto fue unificar la experiencia para que fuera más clara, simple y menos propensa al error, incluso con distracciones o poca alfabetización digital.</p>
+
+      <div class="hypo">
+        <b>Hipótesis</b>
+        Si el flujo es más claro, guiado y a prueba de errores, los usuarios se equivocarán menos al digitar y se sentirán más seguros al enviar.
+      </div>
+
+      <h4>Cómo lo hice</h4>
+      <ul>
+        <li>Trabajé con la metodología y los pilares de diseño del equipo de Nequi, para que el resultado se pudiera implementar.</li>
+        <li>Mapeé 13 stakeholders, dentro y fuera de la organización, con su interés e influencia.</li>
+        <li>Analicé cómo envían plata Bancolombia, Nu, Pix, Debin y SPEI, y qué fricciones tiene cada uno.</li>
+        <li>Diseñé la solución con tres principios: claridad visual, verificación inteligente y flujo guiado. Sumé gestión de favoritos y control para el usuario (cancelar y confirmación clara).</li>
+        <li>Propuse lanzar por releases (el primero: envíos Nequi a Nequi). Además, realicé 50 entrevistas, pruebas de usabilidad y A/B testing para Nequi Futuro, convirtiendo hallazgos en mejoras.</li>
+      </ul>
+
+      <div class="shots phones">
+        <figure>
+          <button class="zoom" data-cap="A quién enviar" style="--ar:9/16">
+            <span class="ph"><b>nequi-elegir.jpg</b></span>
+            <img src="img/nequi-elegir.jpg" alt="Pantalla para elegir a quién enviar" onerror="this.remove()">
+          </button>
+          <figcaption>Elegir a quién enviar.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Nombre enmascarado y monto" style="--ar:9/16">
+            <span class="ph"><b>nequi-nombre.jpg</b></span>
+            <img src="img/nequi-nombre.jpg" alt="Pantalla con el nombre enmascarado" onerror="this.remove()">
+          </button>
+          <figcaption>Nombre y monto.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Pantalla tras la actualización" style="--ar:9/16">
+            <span class="ph"><b>nequi-actualizacion.jpg</b></span>
+            <img src="img/nequi-actualizacion.jpg" alt="Pantalla inicial tras la actualización" onerror="this.remove()">
+          </button>
+          <figcaption>Pantalla de bienvenida.</figcaption>
+        </figure>
+      </div>
+
+      <h4>Pruébalo tú</h4>
+      <p>Una demo para sentir los principios del diseño. Los nombres y montos son de ejemplo y no es la app real.</p>
+
+      <div class="demo">
+        <div class="phone">
+          <div class="scr" id="d1">
+            <h5>¿A quién le vas a enviar plata?</h5>
+            <div class="sug">
+              <button type="button" id="d-fav"><b>Andrés Pérez</b><span>Favorito · 300 123 4567</span></button>
+            </div>
+            <label for="d-phone">Número de celular</label>
+            <input id="d-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="300 000 0000" autocomplete="off">
+            <small>Escribe 10 dígitos. Es una demo: cualquier número sirve.</small>
+            <div class="who" id="d-who" hidden><b></b><span></span></div>
+            <div class="spacer"></div>
+            <button class="go" type="button" id="d-next1" disabled>Siguiente</button>
+          </div>
+          <div class="scr" id="d2" hidden>
+            <h5>¿Cuánto le vas a enviar?</h5>
+            <div class="who" style="margin:0 0 4px"><b id="d-to2">—</b><span>Destino confirmado</span></div>
+            <label for="d-amount">Monto</label>
+            <input id="d-amount" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+            <small>Mínimo $1.000. Es una demo, no se mueve plata real.</small>
+            <div class="spacer"></div>
+            <button class="go" type="button" id="d-next2" disabled>Revisar envío</button>
+            <button class="ghost" type="button" id="d-back2">Cambiar destinatario</button>
+          </div>
+          <div class="scr" id="d3" hidden>
+            <h5>Revisa antes de enviar</h5>
+            <div class="big" id="d-to3">—</div>
+            <div class="row"><span>Celular</span><b id="d-num3">—</b></div>
+            <div class="row"><span>Monto</span><b id="d-amt3">—</b></div>
+            <div class="row"><span>Impuesto del Gobierno (4x1000)</span><b id="d-fee3">—</b></div>
+            <div class="row"><span>Total</span><b id="d-tot3">—</b></div>
+            <div class="spacer"></div>
+            <button class="go" type="button" id="d-send">Enviar</button>
+            <button class="ghost" type="button" id="d-cancel">Cancelar</button>
+          </div>
+          <div class="scr" id="d4" hidden>
+            <div class="done">
+              <div class="tick" aria-hidden="true">✓</div>
+              <h5>Envío exitoso</h5>
+              <p id="d-done" style="color:var(--mute);font-size:15px"></p>
+            </div>
+            <button class="ghost" type="button" id="d-reset">Hacer otro envío</button>
+          </div>
+        </div>
+
+        <div class="notes" aria-live="polite">
+          <div class="on"><b>Un solo paso a la vez</b><span>La pantalla explica la tarea con una pregunta simple.</span></div>
+          <div><b>Nombre a la vista</b><span>Si el número es de tus contactos, aparece su nombre. Si no, aparece enmascarado para confirmar que es la persona correcta.</span></div>
+          <div><b>Confirmación tranquilizadora</b><span>Resumen con lenguaje humano, el 4x1000 explicado como un impuesto y un botón para cancelar.</span></div>
+          <div><b>Cierre claro</b><span>El usuario sabe que el envío salió.</span></div>
+        </div>
+      </div>
+
+      <h4>Validación e iteración</h4>
+      <ul>
+        <li>Primera validación con 17 usuarios en la Universidad EAFIT, con un prototipo de alta fidelidad y una tarea concreta: enviarle plata a un número o a Andrés Pérez.</li>
+        <li>Segunda ronda tipo «Family &amp; Friends» con el equipo de diseño de Nequi y la célula de Envíos, destacando la gestión de favoritos y la necesidad de separar tareas.</li>
+        <li>Recomendé una pantalla inicial tras la actualización para tranquilizar a los usuarios, un llamado a la acción más claro y explicar el 4x1000 en la confirmación.</li>
+      </ul>
+
+      <p class="status">La propuesta ganó el Shark Tank interno y pasó a implementación.</p>
+
+      <p>En la misma práctica también diseñé pantallas de crédito (ampliación de plazo y rechazo), refiné la interfaz del chatbot con especificaciones de handoff y desarrollé con AWS un agente que consulta investigaciones anteriores.</p>
+    </div>
+
+    <!-- ================= NUTRESA ================= -->
+    <div class="panel" role="tabpanel" id="p-nutresa" aria-labelledby="t-nutresa" tabindex="0" hidden>
+      <h3>Del carrito al match</h3>
+      <p class="meta">Alimentos Cárnicos, Grupo Nutresa · 2026</p>
+      <ul class="chips">
+        <li><span>App móvil</span></li><li><span>NFC</span></li>
+        <li><span>Phygital</span></li><li><span>Research</span></li>
+      </ul>
+      <ul class="stats">
+        <li class="stat"><b>8</b><span>supermercados observados</span></li>
+        <li class="stat"><b>31</b><span>entrevistas a compradores</span></li>
+        <li class="stat"><b>74 %</b><span>con confusión nutricional</span></li>
+      </ul>
+
+      <p>El reto: diseñar una experiencia interactiva en el punto de venta con etiquetas NFC, que conectara a los compradores con las marcas. Fui la líder de UX/UI, junto a una líder de investigación de mercados y un líder de línea gráfica.</p>
+
+      <ul>
+        <li>Antes de diseñar fui al supermercado: observé sin intervenir y entrevisté a compradores reales. Encontré vacíos de información (69 %) y confusión nutricional (74 %).</li>
+        <li>Elegí como público a los compradores de 20 a 35 años, con más afinidad tecnológica y potencial de viralidad.</li>
+        <li>Los usuarios que probaron el prototipo destacaron su impacto visual, el humor como enganche, su potencial de viralidad y que no se siente como publicidad invasiva.</li>
+      </ul>
+
+      <h4>El flujo, paso a paso</h4>
+      <p>El comprador acerca el celular a la etiqueta NFC del empaque, sin descargar nada antes.</p>
+
+      <div class="shots">
+        <figure>
+          <button class="zoom" data-cap="Los 3 pasos del flujo, estilo app de citas" style="--ar:16/10">
+            <span class="ph"><b>nutresa-flujo.jpg</b></span>
+            <img src="img/nutresa-flujo.jpg" alt="Los tres pasos del flujo de la experiencia NFC" onerror="this.remove()">
+          </button>
+          <figcaption>Los tres pasos del flujo tipo Tinder.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Compartir con tus amigos (viralidad)" style="--ar:16/10">
+            <span class="ph"><b>nutresa-flujo-2.jpg</b></span>
+            <img src="img/nutresa-flujo-2.jpg" alt="Pantalla de compartir con amigos" onerror="this.remove()">
+          </button>
+          <figcaption>Potencial de viralidad.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Lo que dijeron los usuarios" style="--ar:16/10">
+            <span class="ph"><b>nutresa-quote.jpg</b></span>
+            <img src="img/nutresa-quote.jpg" alt="Citas de los usuarios que probaron el prototipo" onerror="this.remove()">
+          </button>
+          <figcaption>Citas de los usuarios.</figcaption>
+        </figure>
+      </div>
+
+      <p class="status">Prototipo validado con usuarios y aprobado por el cliente. Producción prevista para 2027.</p>
+
+      <p class="learn">Lo que aprendí: el mejor diseño UX no empieza en Figma, empieza en el pasillo de un supermercado.</p>
+    </div>
+
+    <!-- ================= MIAUSHIELD ================= -->
+    <div class="panel" role="tabpanel" id="p-miaushield" aria-labelledby="t-miaushield" tabindex="0" hidden>
+      <h3>Miaushield</h3>
+      <p class="meta">Identidad visual y etiqueta · Diseño freelance · dic 2025 – feb 2026</p>
+      <ul class="chips">
+        <li><span>Branding</span></li><li><span>Packaging</span></li>
+        <li><span>Benchmark</span></li><li><span>Pet Care</span></li>
+      </ul>
+
+      <p>Desarrollé la identidad visual y el diseño de etiqueta para una marca de cuidado de mascotas (spray repelente anti-rasguños para gatos). Realicé un benchmark de categoría para definir un lenguaje visual diferenciador que transmitiera confianza, eficacia y cuidado. La etiqueta diseñada salió al mercado.</p>
+
+      <h4>Investigación: Benchmark de mercado</h4>
+      <p><b>Objetivo:</b> Analizar y comparar el lenguaje visual de las etiquetas de sprays repelentes para gatos para identificar patrones estéticos y códigos gráficos que transmitan confianza, eficacia y cuidado.</p>
+      <ul>
+        <li><b>Funcional-tradicional (Kanu):</b> Prioriza el mensaje sobre la estética. Usa colores de alerta (rojo) para comunicar control inmediato. Claro y entendible, pero poco emocional.</li>
+        <li><b>Técnico-premium (Nature's Miracle):</b> Estética ordenada, colores sobrios y jerarquía clara. Genera mayor confianza técnica, aunque se siente menos hogareño.</li>
+        <li><b>Natural-herbal (Cat & Kitten):</b> Usa verdes y naranjas con imágenes literales para comunicar seguridad y naturalidad. Accesible, pero visualmente saturado.</li>
+      </ul>
+
+      <h4>El resultado</h4>
+      <p>A partir de los hallazgos, diseñé una etiqueta que equilibra el toque natural (ingredientes y aroma a naranja) con una estética limpia y premium, usando una paleta en tonos lavanda y morado que se diferencia del clásico rojo/verde de la competencia. La mascota y el mensaje ("Anti rasguños") son los protagonistas absolutos.</p>
+
+      <div class="shots">
+        <figure>
+          <button class="zoom" data-cap="Diseño final de la etiqueta Miaushield" style="--ar:4/3">
+            <span class="ph"><b>miaushield-etiqueta.jpg</b></span>
+            <img src="img/miaushield-etiqueta.jpg" alt="Etiqueta de Miaushield" onerror="this.remove()">
+          </button>
+          <figcaption>Diseño final de la etiqueta.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Portada del benchmark e investigación de mercado" style="--ar:16/9">
+            <span class="ph"><b>miaushield-benchmark.jpg</b></span>
+            <img src="img/miaushield-benchmark.jpg" alt="Portada del benchmark" onerror="this.remove()">
+          </button>
+          <figcaption>Investigación y benchmark.</figcaption>
+        </figure>
+      </div>
+
+      <p class="status">La etiqueta diseñada salió al mercado.</p>
+    </div>
+
+    <!-- ================= RED DE ESCUELAS ================= -->
+    <div class="panel" role="tabpanel" id="p-rem" aria-labelledby="t-rem" tabindex="0" hidden>
+      <h3>Red de Escuelas de Música de Medellín</h3>
+      <p class="meta">Proyecto conmemorativo · 2026</p>
+      <ul class="chips">
+        <li><span>Micrositio</span></li><li><span>Códigos QR</span></li><li><span>Coordinación</span></li>
+      </ul>
+
+      <ul>
+        <li>Co-coordiné una experiencia que conecta una línea de tiempo física con contenido digital mediante códigos QR.</li>
+        <li>Desarrollé un micrositio interactivo y participé en la investigación histórica y de egresados.</li>
+      </ul>
+
+      <div class="shots">
+        <figure>
+          <button class="zoom" data-cap="Línea de tiempo física con códigos QR" style="--ar:4/3">
+            <span class="ph"><b>rem-linea.jpg</b></span>
+            <img src="img/rem-linea.jpg" alt="Línea de tiempo física con códigos QR" onerror="this.remove()">
+          </button>
+          <figcaption>Línea de tiempo física con códigos QR.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom" data-cap="Micrositio interactivo" style="--ar:4/3">
+            <span class="ph"><b>rem-micrositio.jpg</b></span>
+            <img src="img/rem-micrositio.jpg" alt="Micrositio interactivo de la Red de Escuelas de Música" onerror="this.remove()">
+          </button>
+          <figcaption>Micrositio interactivo.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="aporte">
+  <div class="wrap">
+    <h2>Lo que aporto a un equipo</h2>
+    <p class="sub">Diseño interactivo (EAFIT) con énfasis en Diseño para el Servicio y la Experiencia, graduada en junio de 2026.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Diseño y producto</h3>
+        <p>UX/UI, investigación de usuarios, prototipado, pruebas de usabilidad, A/B testing, design systems, diseño de servicios y handoff.</p>
+      </div>
+      <div class="card">
+        <h3>Frontend</h3>
+        <p>HTML, CSS y React, desarrollados principalmente en proyectos académicos. Me interesa también el QA de interfaces y la coordinación de proyectos digitales.</p>
+      </div>
+      <div class="card">
+        <h3>Herramientas</h3>
+        <p>Figma, Maze, Framer, Illustrator, Photoshop, Procreate y Python. Inglés B2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Hablemos</h2>
+    <p class="sub">Diseñadora Interactiva graduada de la Universidad EAFIT. Disponibilidad inmediata.</p>
+
+    <ul class="contact-list">
+      <li><span>Correo</span> <a href="mailto:alejapalacios965@gmail.com">alejapalacios965@gmail.com</a></li>
+      <li><span>Teléfono</span> <a href="tel:+573128878464">312 887 8464</a></li>
+      <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/maria-alejandra-palacios-anaya" target="_blank" rel="noopener">maria-alejandra-palacios-anaya</a></li>
+      <li><span>Portafolio</span> <a href="https://malejapalacios-es.framer.website" target="_blank" rel="noopener">malejapalacios-es.framer.website</a></li>
+    </ul>
+
+    <div class="btns">
+      <a class="btn p" href="mailto:alejapalacios965@gmail.com">Escríbeme</a>
+      <a class="btn" href="cv-maria-alejandra-palacios.pdf" download>Descargar hoja de vida</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>María Alejandra Palacios Anaya · Medellín, Colombia</span>
+    <span>Diseño de producto para apps · 2026</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Imagen ampliada">
+  <div class="lb">
+    <img src="" alt="">
+    <p></p>
+    <button type="button">Cerrar</button>
+  </div>
+</dialog>
+
+<script>
+/* ---------- tema claro / oscuro ---------- */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  var saved = localStorage.getItem('theme');
+  if (saved) root.dataset.theme = saved;
+  function isDark() {
+    return root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme:dark)').matches;
+  }
+  function paint() {
+    var dark = isDark();
+    btn.textContent = dark ? '☀' : '☾';
+    btn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    paint();
+  });
+  paint();
+})();
+
+/* ---------- pestañas accesibles ---------- */
+(function () {
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(target, focus) {
+      tabs.forEach(function (t) {
+        var on = t === target;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) target.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+  });
+})();
+
+/* ---------- lightbox ---------- */
+(function () {
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('p');
+  document.querySelectorAll('.zoom').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      if (!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.dataset.cap || '';
+      lb.showModal();
+    });
+  });
+  lb.querySelector('button').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+
+/* ---------- demo del flujo de envío (Nequi) ---------- */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CONTACTS = { '3001234567': 'Andrés Pérez', '3105558899': 'Mamá', '3204447711': 'Laura Gómez' };
+  var screens = { 1: $('d1'), 2: $('d2'), 3: $('d3'), 4: $('d4') };
+  var notes = document.querySelectorAll('.notes div');
+  var phone = '', amount = 0;
+
+  function money(n) {
+    return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+  }
+  function mask(p) { return p.slice(0, 3) + ' •••• ' + p.slice(-2); }
+  function whoLabel(p) {
+    return CONTACTS[p] ? { name: CONTACTS[p], note: 'Está en tus contactos' }
+                       : { name: 'Titular Nequi', note: 'No está en tus contactos' };
+  }
+  function go(step) {
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = Number(k) !== step; });
+    notes.forEach(function (n, i) { n.classList.toggle('on', i === step - 1); });
+  }
+
+  var inputPhone = $('d-phone'), next1 = $('d-next1'), who = $('d-who');
+  $('d-fav').addEventListener('click', function () {
+    inputPhone.value = '3001234567';
+    inputPhone.dispatchEvent(new Event('input'));
+    inputPhone.focus();
+  });
+  inputPhone.addEventListener('input', function () {
+    var d = inputPhone.value.replace(/\D/g, '').slice(0, 10);
+    inputPhone.value = d;
+    phone = d;
+    if (d.length === 10) {
+      var w = whoLabel(d);
+      who.hidden = false;
+      who.querySelector('b').textContent = w.name;
+      who.querySelector('span').textContent = w.note + ' · ' + mask(d);
+      next1.disabled = false;
+    } else {
+      who.hidden = true;
+      next1.disabled = true;
+    }
+  });
+  next1.addEventListener('click', function () {
+    $('d-to2').textContent = whoLabel(phone).name;
+    go(2);
+    $('d-amount').focus();
+  });
+
+  var inputAmount = $('d-amount'), next2 = $('d-next2');
+  inputAmount.addEventListener('input', function () {
+    var d = inputAmount.value.replace(/\D/g, '').slice(0, 9);
+    amount = d ? parseInt(d, 10) : 0;
+    inputAmount.value = d ? new Intl.NumberFormat('es-CO').format(amount) : '';
+    next2.disabled = amount < 1000;
+  });
+  $('d-back2').addEventListener('click', function () { go(1); inputPhone.focus(); });
+  next2.addEventListener('click', function () {
+    var w = whoLabel(phone);
+    var fee = Math.round(amount * 0.004);
+    $('d-to3').textContent = w.name;
+    $('d-num3').textContent = mask(phone);
+    $('d-amt3').textContent = money(amount);
+    $('d-fee3').textContent = money(fee);
+    $('d-tot3').textContent = money(amount + fee);
+    go(3);
+  });
+
+  $('d-send').addEventListener('click', function () {
+    $('d-done').textContent = 'Enviaste ' + money(amount) + ' a ' + whoLabel(phone).name + '.';
+    go(4);
+  });
+  $('d-cancel').addEventListener('click', function () {
+    go(1);
+    inputPhone.value = ''; phone = ''; who.hidden = true; next1.disabled = true;
+    inputAmount.value = ''; amount = 0; next2.disabled = true;
+    inputPhone.focus();
+  });
+
+  $('d-reset').addEventListener('click', function () { $('d-cancel').click(); });
+  go(1);
+})();
+</script>
+</body>
+</html>
